@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Exercices pratiques Elementor & WordPress pour Community Managers - MODE 83 Draguignan. 5 projets guidés avec corrections complètes.">
+    <meta name="author" content="Jean-Claude Lugo - MODE 83">
+    <meta name="theme-color" content="#070B1A">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Exercices Elementor & WordPress | MODE 83">
+    <meta property="og:description" content="5 exercices pratiques avec corrections pour maîtriser Elementor et WordPress.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+
+    
+
+    <!-- Preload critical resources -->
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Bootstrap 5.3.0 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700;800&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+
+
+    <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+
+
+    <title>Exercices Elementor & WordPress — Community Manager | MODE 83</title>
+
+    <style>
+        /* ═══════════════════════════════════════════════
+           VARIABLES CSS — THÈME LUXURY DARK
+        ═══════════════════════════════════════════════ */
+        :root {
+            --bg-void: #070B1A;
+            --bg-deep: #0C1128;
+            --bg-card: #111936;
+            --bg-card-hover: #162045;
+            --accent-fire: #E94560;
+            --accent-fire-light: #FF6B81;
+            --accent-gold: #F0C040;
+            --accent-gold-light: #FFE066;
+            --accent-teal: #0EA5A5;
+            --accent-teal-light: #14D4C4;
+            --accent-violet: #7C5CFC;
+            --accent-violet-light: #A29BFE;
+            --text-bright: #EAE8F5;
+            --text-mid: #9A98B8;
+            --text-dim: #5E5C80;
+            --glass-bg: rgba(17, 25, 54, 0.88);
+            --glass-border: rgba(233, 69, 96, 0.18);
+            --glow-fire: 0 0 40px rgba(233, 69, 96, 0.12);
+            --glow-gold: 0 0 40px rgba(240, 192, 64, 0.10);
+            --glow-teal: 0 0 40px rgba(14, 165, 165, 0.10);
+            --glow-violet: 0 0 40px rgba(124, 92, 252, 0.10);
+            --radius: 20px;
+            --radius-sm: 12px;
+            --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        /* ═══════════════════════════════════════════════
+           SCROLLBAR CUSTOM — MULTICOLORE
+        ═══════════════════════════════════════════════ */
+        ::-webkit-scrollbar { width: 12px; }
+        ::-webkit-scrollbar-track { background: var(--bg-void); }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--accent-fire), var(--accent-violet), var(--accent-teal), var(--accent-gold));
+            border-radius: 10px;
+            border: 3px solid var(--bg-void);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, var(--accent-fire-light), var(--accent-violet-light), var(--accent-teal-light), var(--accent-gold-light));
+        }
+        ::-webkit-scrollbar-corner { background: var(--bg-void); }
+
+        /* Firefox */
+        html {
+            scrollbar-color: var(--accent-fire) var(--bg-void);
+            scrollbar-width: thin;
+        }
+
+        /* ═══════════════════════════════════════════════
+           RESET & BASE
+        ═══════════════════════════════════════════════ */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-void);
+            color: var(--text-bright);
+            line-height: 1.7;
+            font-size: 16px;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ═══════════════════════════════════════════════
+           ARRIÈRE-PLAN ATMOSPHÉRIQUE
+        ═══════════════════════════════════════════════ */
+        .bg-atmosphere {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background:
+                radial-gradient(ellipse at 15% 30%, rgba(233, 69, 96, 0.07) 0%, transparent 55%),
+                radial-gradient(ellipse at 85% 15%, rgba(124, 92, 252, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 85%, rgba(14, 165, 165, 0.05) 0%, transparent 55%),
+                radial-gradient(ellipse at 70% 60%, rgba(240, 192, 64, 0.04) 0%, transparent 50%),
+                var(--bg-void);
+        }
+
+        .bg-grid-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-image:
+                linear-gradient(rgba(233, 69, 96, 0.025) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(233, 69, 96, 0.025) 1px, transparent 1px);
+            background-size: 80px 80px;
+            pointer-events: none;
+        }
+
+        /* ═══════════════════════════════════════════════
+           TYPOGRAPHIE
+        ═══════════════════════════════════════════════ */
+        h1, h2, h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); }
+        h2 { font-size: clamp(1.6rem, 3.5vw, 2.6rem); }
+        h3 { font-size: clamp(1.2rem, 2.5vw, 1.6rem); }
+
+        a { text-decoration: none; }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--accent-fire), var(--accent-violet-light), var(--accent-teal-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ═══════════════════════════════════════════════
+           BARRE DE PROGRESSION LECTURE
+        ═══════════════════════════════════════════════ */
+        .progress-reading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-fire), var(--accent-violet), var(--accent-teal), var(--accent-gold));
+            z-index: 10000;
+            transition: width 0.15s linear;
+            will-change: width;
+        }
+
+        /* ═══════════════════════════════════════════════
+           NAVIGATION
+        ═══════════════════════════════════════════════ */
+        .navbar-luxury {
+            background: rgba(7, 11, 26, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(233, 69, 96, 0.12);
+            padding: 0.55rem 0;
+            transition: all 0.4s var(--ease-out);
+        }
+
+        .navbar-luxury.scrolled {
+            box-shadow: 0 4px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(233, 69, 96, 0.06);
+            border-bottom-color: rgba(233, 69, 96, 0.25);
+        }
+
+        .nav-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 800;
+            font-size: 1.45rem;
+            color: var(--text-bright) !important;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-brand .brand-accent { color: var(--accent-fire); }
+
+        .nav-link-lux {
+            color: var(--text-mid) !important;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.45rem 0.8rem !important;
+            border-radius: var(--radius-sm);
+            transition: all 0.3s var(--ease-out);
+        }
+
+        .nav-link-lux:hover, .nav-link-lux:focus {
+            color: var(--accent-fire-light) !important;
+            background: rgba(233, 69, 96, 0.08);
+        }
+
+        /* ═══════════════════════════════════════════════
+           HERO SECTION
+        ═══════════════════════════════════════════════ */
+        .hero-section {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 80px;
+            position: relative;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 550px;
+            height: 550px;
+            background: radial-gradient(circle, rgba(233, 69, 96, 0.1) 0%, rgba(124, 92, 252, 0.05) 40%, transparent 70%);
+            border-radius: 50%;
+            animation: heroGlow 6s ease-in-out infinite;
+            will-change: transform, opacity;
+        }
+
+        @keyframes heroGlow {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.9; }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(233, 69, 96, 0.1);
+            border: 1px solid rgba(233, 69, 96, 0.22);
+            padding: 7px 18px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent-fire-light);
+            margin-bottom: 1.2rem;
+            animation: fadeUp 0.7s var(--ease-out) both;
+        }
+
+        .hero-title {
+            font-weight: 800;
+            margin-bottom: 1rem;
+            animation: fadeUp 0.7s var(--ease-out) 0.1s both;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: var(--text-mid);
+            max-width: 650px;
+            animation: fadeUp 0.7s var(--ease-out) 0.2s both;
+        }
+
+        .hero-stats-row {
+            display: flex;
+            gap: 2.5rem;
+            margin-top: 2.5rem;
+            animation: fadeUp 0.7s var(--ease-out) 0.3s both;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat-item { text-align: center; }
+        .hero-stat-val {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-fire);
+            line-height: 1;
+        }
+        .hero-stat-lbl {
+            font-size: 1.05rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 4px;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(28px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ═══════════════════════════════════════════════
+           SECTION EXERCICES — GRILLE DE CARTES
+        ═══════════════════════════════════════════════ */
+        .exercises-section {
+            padding: 60px 0 80px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: var(--accent-gold);
+            margin-bottom: 0.8rem;
+        }
+
+        .section-divider {
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-fire), var(--accent-violet));
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+
+        /* ═══════════════════════════════════════════════
+           CARTE EXERCICE — DESIGN PREMIUM
+        ═══════════════════════════════════════════════ */
+        .exo-card {
+            position: relative;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 0;
+            overflow: hidden;
+            transition: all 0.45s var(--ease-out);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .exo-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+
+        .exo-card[data-accent="fire"]::before { background: linear-gradient(90deg, var(--accent-fire), var(--accent-fire-light)); }
+        .exo-card[data-accent="violet"]::before { background: linear-gradient(90deg, var(--accent-violet), var(--accent-violet-light)); }
+        .exo-card[data-accent="teal"]::before { background: linear-gradient(90deg, var(--accent-teal), var(--accent-teal-light)); }
+        .exo-card[data-accent="gold"]::before { background: linear-gradient(90deg, var(--accent-gold), var(--accent-gold-light)); }
+
+        .exo-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(233, 69, 96, 0.35);
+            box-shadow: var(--glow-fire), 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .exo-card[data-accent="violet"]:hover { box-shadow: var(--glow-violet), 0 20px 60px rgba(0,0,0,0.3); }
+        .exo-card[data-accent="teal"]:hover { box-shadow: var(--glow-teal), 0 20px 60px rgba(0,0,0,0.3); }
+        .exo-card[data-accent="gold"]:hover { box-shadow: var(--glow-gold), 0 20px 60px rgba(0,0,0,0.3); }
+
+        .exo-card-body {
+            padding: 2rem 1.8rem 1.2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .exo-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 800;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            flex-shrink: 0;
+        }
+
+        .exo-number.fire { background: linear-gradient(135deg, var(--accent-fire), #c0392b); color: #fff; }
+        .exo-number.violet { background: linear-gradient(135deg, var(--accent-violet), #5b4cc4); color: #fff; }
+        .exo-number.teal { background: linear-gradient(135deg, var(--accent-teal), #0d7d73); color: #fff; }
+        .exo-number.gold { background: linear-gradient(135deg, var(--accent-gold), #d4a017); color: var(--bg-void); }
+
+        .exo-card-icon {
+            font-size: 1.3rem;
+            margin-right: 8px;
+        }
+
+        .exo-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.7rem;
+            color: var(--text-bright);
+        }
+
+        .exo-card-objective {
+            font-size: 1.1rem;
+            color: var(--text-mid);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .exo-card-steps {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1.2rem;
+            flex: 1;
+        }
+
+        .exo-card-steps li {
+            position: relative;
+            padding: 0.45rem 0 0.45rem 1.6rem;
+            font-size: 1.1rem;
+            color: var(--text-mid);
+            line-height: 1.5;
+        }
+
+        .exo-card-steps li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.75rem;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-fire);
+        }
+
+        .exo-card[data-accent="violet"] .exo-card-steps li::before { border-color: var(--accent-violet); }
+        .exo-card[data-accent="teal"] .exo-card-steps li::before { border-color: var(--accent-teal); }
+        .exo-card[data-accent="gold"] .exo-card-steps li::before { border-color: var(--accent-gold); }
+
+        .exo-card-difficulty {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer carte avec bouton */
+        .exo-card-footer {
+            padding: 1rem 1.8rem 1.6rem;
+        }
+
+        .btn-correction {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 0.75rem 1.4rem;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #fff;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.35s var(--ease-out);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .btn-correction::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: var(--radius-sm);
+            opacity: 0;
+            transition: opacity 0.35s var(--ease-out);
+        }
+
+        .btn-correction:hover::before { opacity: 1; }
+        .btn-correction:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3); color: #000; }
+        .btn-correction:focus-visible { outline: 2px solid var(--accent-fire-light); outline-offset: 3px; }
+
+        .btn-fire { background: linear-gradient(135deg, var(--accent-fire), #c0392b); }
+        .btn-fire::before { background: linear-gradient(135deg, var(--accent-fire-light), var(--accent-fire)); }
+
+        .btn-violet { background: linear-gradient(135deg, var(--accent-violet), #5b4cc4); }
+        .btn-violet::before { background: linear-gradient(135deg, var(--accent-violet-light), var(--accent-violet)); }
+
+        .btn-teal { background: linear-gradient(135deg, var(--accent-teal), #0d7d73); }
+        .btn-teal::before { background: linear-gradient(135deg, var(--accent-teal-light), var(--accent-teal)); }
+
+        .btn-gold { background: linear-gradient(135deg, var(--accent-gold), #d4a017); color: var(--bg-void); }
+        .btn-gold::before { background: linear-gradient(135deg, var(--accent-gold-light), var(--accent-gold)); }
+
+        .btn-correction .bi-arrow-right { transition: transform 0.3s var(--ease-spring); }
+        .btn-correction:hover .bi-arrow-right { transform: translateX(4px); }
+
+        /* ═══════════════════════════════════════════════
+           ANIMATION REVEAL DES CARTES
+        ═══════════════════════════════════════════════ */
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ═══════════════════════════════════════════════
+           BOUTON RETOUR HAUT DE PAGE — ASCENSEUR PREMIUM
+        ═══════════════════════════════════════════════ */
+        .btn-elevator {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            z-index: 9990;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: 2px solid rgba(233, 69, 96, 0.4);
+            background: rgba(17, 25, 54, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-fire);
+            font-size: 1.35rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px) scale(0.85);
+            transition: all 0.45s var(--ease-spring);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4), var(--glow-fire);
+            will-change: transform, opacity;
+        }
+
+        .btn-elevator.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .btn-elevator:hover {
+            background: var(--accent-fire);
+            color: #fff;
+            border-color: var(--accent-fire);
+            transform: translateY(-3px) scale(1.08);
+            box-shadow: 0 8px 30px rgba(233, 69, 96, 0.3), 0 0 40px rgba(233, 69, 96, 0.15);
+        }
+
+        .btn-elevator:focus-visible {
+            outline: 2px solid var(--accent-fire-light);
+            outline-offset: 3px;
+        }
+
+        .btn-elevator.riding {
+            animation: elevatorPulse 0.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes elevatorPulse {
+            from { box-shadow: 0 4px 24px rgba(233, 69, 96, 0.3), 0 0 20px rgba(233, 69, 96, 0.15); }
+            to { box-shadow: 0 4px 32px rgba(233, 69, 96, 0.5), 0 0 40px rgba(233, 69, 96, 0.25); }
+        }
+
+        /* Pulse ring autour du bouton */
+        .btn-elevator::after {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            border: 2px solid rgba(233, 69, 96, 0.2);
+            animation: ringPulse 2.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes ringPulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.12); opacity: 0; }
+        }
+
+        /* ═══════════════════════════════════════════════
+           FOOTER
+        ═══════════════════════════════════════════════ */
+        .footer-section {
+            padding: 3rem 0;
+            border-top: 1px solid rgba(233, 69, 96, 0.1);
+            margin-top: 2rem;
+        }
+
+        .footer-text {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            text-align: center;
+        }
+
+        .footer-text strong { color: var(--accent-fire-light); font-weight: 600; }
+
+        /* ═══════════════════════════════════════════════
+           SKIP LINK ACCESSIBILITÉ
+        ═══════════════════════════════════════════════ */
+        .skip-link {
+            position: absolute;
+            top: -100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-fire);
+            color: #fff;
+            padding: 0.6rem 1.4rem;
+            border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+            font-weight: 600;
+            z-index: 99999;
+            transition: top 0.3s;
+        }
+
+        .skip-link:focus {
+            top: 0;
+            color: #fff;
+        }
+
+        /* ═══════════════════════════════════════════════
+           RESPONSIVE
+        ═══════════════════════════════════════════════ */
+        @media (max-width: 991.98px) {
+            .hero-stats-row { gap: 1.5rem; }
+        }
+
+        @media (max-width: 767.98px) {
+            .hero-section { min-height: 70vh; padding: 100px 0 50px; }
+            .hero-stats-row { justify-content: center; }
+            .btn-elevator { bottom: 20px; right: 20px; width: 50px; height: 50px; font-size: 1.2rem; }
+            .exo-card-body { padding: 1.6rem 1.4rem 1rem; }
+            .exo-card-footer { padding: 0.8rem 1.4rem 1.3rem; }
+        }
+
+        @media (max-width: 575.98px) {
+            .hero-stat-val { font-size: 1.7rem; }
+            .section-header { margin-bottom: 2.5rem; }
+        }
+
+        /* ═══════════════════════════════════════════════
+           PREFERS-REDUCED-MOTION
+        ═══════════════════════════════════════════════ */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            html { scroll-behavior: auto; }
+            .reveal { opacity: 1; transform: none; }
+        }
+
+        /* ═══════════════════════════════════════════════
+        HERO IMAGE — ILLUSTRATION COMMUNITY MANAGER
+        ═══════════════════════════════════════════════ */
+        .hero-img-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeUp 0.7s var(--ease-out) 0.4s both;
+        }
+
+        .hero-img {
+            width: 100%;
+            max-width: 380px;
+            height: auto;
+            border-radius: 50%;
+            filter: drop-shadow(0 0 40px rgba(233, 69, 96, 0.2)) drop-shadow(0 0 80px rgba(124, 92, 252, 0.1));
+            transition: transform 0.6s var(--ease-out), filter 0.6s var(--ease-out);
+            will-change: transform;
+        }
+
+        .hero-img:hover {
+            transform: scale(1.04) rotate(1deg);
+            filter: drop-shadow(0 0 50px rgba(233, 69, 96, 0.3)) drop-shadow(0 0 100px rgba(124, 92, 252, 0.15));
+        }
+
+        @media (max-width: 991.98px) {
+            .hero-img-wrapper {
+                margin-top: 2.5rem;
+            }
+            .hero-img {
+                max-width: 280px;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .hero-img {
+                max-width: 220px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Skip Navigation - Accessibilité -->
+    <a class="skip-link" href="#main-content">Aller au contenu principal</a>
+
+    <!-- Fond atmosphérique -->
+    <div class="bg-atmosphere" aria-hidden="true"></div>
+    <div class="bg-grid-overlay" aria-hidden="true"></div>
+
+    <!-- Barre de progression de lecture -->
+    <div class="progress-reading" role="progressbar" aria-label="Progression de lecture de la page" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+    <!-- ═══════════════════════════════════════════════
+         NAVIGATION
+    ═══════════════════════════════════════════════ -->
+    <header role="banner">
+        <nav class="navbar navbar-expand-lg navbar-dark navbar-luxury fixed-top" role="navigation" aria-label="Navigation principale">
+            <div class="container">
+                <a class="navbar-brand nav-brand" href="#top" aria-label="MODE 83 - Accueil">
+                    MODE<span class="brand-accent">&nbsp;83</span>
+                </a>
+                <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Ouvrir le menu de navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav ms-auto gap-1" role="menubar">
+                        <li class="nav-item" role="none"><a class="nav-link nav-link-lux" href="#top" role="menuitem">Accueil</a></li>
+                        <li class="nav-item" role="none"><a class="nav-link nav-link-lux" href="#exercices" role="menuitem">Exercices</a></li>
+                        <li class="nav-item" role="none"><a class="nav-link nav-link-lux" href="#ex1" role="menuitem">Landing</a></li>
+                        <li class="nav-item" role="none"><a class="nav-link nav-link-lux" href="#ex2" role="menuitem">Portfolio</a></li>
+                        <li class="nav-item" role="none"><a class="nav-link nav-link-lux" href="#ex3" role="menuitem">Contact</a></li>
+                        <li class="nav-item" role="none"><a class="nav-link nav-link-lux" href="#ex4" role="menuitem">Tarifs</a></li>
+                        <li class="nav-item" role="none"><a class="nav-link nav-link-lux" href="#ex5" role="menuitem">À propos</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ═══════════════════════════════════════════════
+         CONTENU PRINCIPAL
+    ═══════════════════════════════════════════════ -->
+    <main id="main-content" role="main">
+
+        <!-- ═══════════════ HERO ═══════════════ -->
+        <section class="hero-section" id="top" role="region" aria-labelledby="hero-heading">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-8">
+                        <div class="hero-badge" aria-hidden="true">
+                            <i class="bi bi-mortarboard-fill"></i> Formation Elementor & WordPress
+                        </div>
+                        <h1 class="hero-title" id="hero-heading">
+                            Exercices pratiques<br>
+                            <span class="gradient-text">Community Manager</span>
+                        </h1>
+                        <p class="hero-subtitle">
+                            5 projets guidés pas à pas pour maîtriser Elementor. <br> Chaque exercice est accompagné de sa correction complète et détaillée.
+                        </p>
+                        <div class="hero-stats-row" role="list" aria-label="Statistiques de la formation">
+                            <div class="hero-stat-item" role="listitem">
+                                <div class="hero-stat-val">5</div>
+                                <div class="hero-stat-lbl">Exercices</div>
+                            </div>
+                            <div class="hero-stat-item" role="listitem">
+                                <div class="hero-stat-val">5</div>
+                                <div class="hero-stat-lbl">Corrections</div>
+                            </div>
+                            <div class="hero-stat-item" role="listitem">
+                                <div class="hero-stat-val">1h</div>
+                                <div class="hero-stat-lbl">Pratique</div>
+                            </div>
+                            <div class="hero-stat-item" role="listitem">
+                                <div class="hero-stat-val">100%</div>
+                                <div class="hero-stat-lbl">Guidé</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 d-flex">
+                    <div class="hero-img-wrapper">
+                        <img src="images/favicon.webp" alt="Illustration exercices pratiques Community Manager : personnage avec ordinateur, réseaux sociaux et outils de gestion" class="hero-img" width="380" height="380" loading="eager" fetchpriority="high">
+                    </div>
+                </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══════════════ SECTION EXERCICES ═══════════════ -->
+        <section class="exercises-section" id="exercices" role="region" aria-labelledby="exercices-heading">
+            <div class="container">
+                <div class="section-header">
+                    <div class="section-tag" aria-hidden="true"><i class="bi bi-diamond-fill"></i> Module 8</div>
+                    <h2 id="exercices-heading">Les 5 exercices pratiques</h2>
+                    <p style="color: var(--text-mid); max-width: 550px; margin: 0.5rem auto 0; font-size: 1.1rem;">
+                        Cliquez sur le bouton de chaque carte pour accéder à la correction complète et détaillée de l'exercice.
+                    </p>
+                    <div class="section-divider" aria-hidden="true"></div>
+                </div>
+
+                <div class="row g-4">
+
+                    <!-- ═══════ CARTE 1 : LANDING PAGE ═══════ -->
+                    <div class="col-lg-4 col-md-6 reveal" id="ex1">
+                        <article class="exo-card" data-accent="fire" role="article" aria-labelledby="card1-title">
+                            <div class="exo-card-body">
+                                <div class="exo-number fire" aria-hidden="true">01</div>
+                                <div class="exo-card-difficulty">
+                                    Difficulté intermédiaire :
+                                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+                                </div>
+                                <h3 id="card1-title">
+                                    <i class="bi bi-rocket-takeoff exo-card-icon" style="color: var(--accent-fire)" aria-hidden="true"></i>
+                                    Landing page Agence CM
+                                </h3>
+                                <p class="exo-card-objective">Construire une page d'accueil complète et professionnelle pour une agence de Community Management en 20 minutes.</p>
+                                <ul class="exo-card-steps" aria-label="Étapes de l'exercice">
+                                    <li>Section Hero plein écran avec CTA</li>
+                                    <li>Section Services en 3 colonnes</li>
+                                    <li>Compteurs chiffres clés animés</li>
+                                    <li>Témoignages clients en 2 colonnes</li>
+                                    <li>Call to Action final percutant</li>
+                                </ul>
+                            </div>
+                            <div class="exo-card-footer">
+                                <a href="https://pythonman83.github.io/exercice-1-elementor/" target="_blank" class="btn-correction btn-fire" role="button" aria-label="Voir la correction complète de l'exercice 1 : Landing Page">
+                                    <i class="bi bi-file-earmark-check" aria-hidden="true"></i>
+                                    Voir la correction
+                                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- ═══════ CARTE 2 : PORTFOLIO ═══════ -->
+                    <div class="col-lg-4 col-md-6 reveal" id="ex2">
+                        <article class="exo-card" data-accent="violet" role="article" aria-labelledby="card2-title">
+                            <div class="exo-card-body">
+                                <div class="exo-number violet" aria-hidden="true">02</div>
+                                <div class="exo-card-difficulty">
+                                    Difficulté intermédiaire :
+                                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+                                </div>
+                                <h3 id="card2-title">
+                                    <i class="bi bi-collection-play-fill exo-card-icon" style="color: var(--accent-violet)" aria-hidden="true"></i>
+                                    Page portfolio
+                                </h3>
+                                <p class="exo-card-objective">Créer une page portfolio élégante pour mettre en valeur vos réalisations en tant que Community Manager.</p>
+                                <ul class="exo-card-steps" aria-label="Étapes de l'exercice">
+                                    <li>Introduction avec texte de présentation</li>
+                                    <li>Galerie de projets en grille 3 colonnes</li>
+                                    <li>Accordéons détaillés par projet</li>
+                                    <li>Barres de compétences réseaux sociaux</li>
+                                </ul>
+                            </div>
+                            <div class="exo-card-footer">
+                                <a href="https://pythonman83.github.io/exercice-2-elementor/" target="_blank" class="btn-correction btn-violet" role="button" aria-label="Voir la correction complète de l'exercice 2 : Portfolio">
+                                    <i class="bi bi-file-earmark-check" aria-hidden="true"></i>
+                                    Voir la correction
+                                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- ═══════ CARTE 3 : CONTACT ═══════ -->
+                    <div class="col-lg-4 col-md-6 reveal" id="ex3">
+                        <article class="exo-card" data-accent="teal" role="article" aria-labelledby="card3-title">
+                            <div class="exo-card-body">
+                                <div class="exo-number teal" aria-hidden="true">03</div>
+                                <div class="exo-card-difficulty">
+                                    Difficulté débutant :
+                                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i><i class="bi bi-star"></i>
+                                </div>
+                                <h3 id="card3-title">
+                                    <i class="bi bi-envelope-paper-fill exo-card-icon" style="color: var(--accent-teal)" aria-hidden="true"></i>
+                                    Page contact
+                                </h3>
+                                <p class="exo-card-objective">Concevoir une page contact professionnelle avec carte interactive, formulaire et coordonnées complètes.</p>
+                                <ul class="exo-card-steps" aria-label="Étapes de l'exercice">
+                                    <li>Titre H1 et mise en page 2 colonnes</li>
+                                    <li>Icon Box : téléphone, email, adresse</li>
+                                    <li>Widget Google Maps intégré</li>
+                                    <li>Formulaire de contact WPForms</li>
+                                </ul>
+                            </div>
+                            <div class="exo-card-footer">
+                                <a href="https://pythonman83.github.io/exercice-3-elementor/" target="_blank" class="btn-correction btn-teal" role="button" aria-label="Voir la correction complète de l'exercice 3 : Contact">
+                                    <i class="bi bi-file-earmark-check" aria-hidden="true"></i>
+                                    Voir la correction
+                                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- ═══════ CARTE 4 : TARIFS ═══════ -->
+                    <div class="col-lg-6 col-md-6 reveal" id="ex4">
+                        <article class="exo-card" data-accent="gold" role="article" aria-labelledby="card4-title">
+                            <div class="exo-card-body">
+                                <div class="exo-number gold" aria-hidden="true">04</div>
+                                <div class="exo-card-difficulty">
+                                    Difficulté intermédiaire :
+                                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i>
+                                </div>
+                                <h3 id="card4-title">
+                                    Page tarifs
+                                    <i class="bi bi-currency-euro exo-card-icon" style="color: var(--accent-gold)" aria-hidden="true"></i>
+                                    
+                                </h3>
+                                <p class="exo-card-objective">Présenter vos offres de manière claire et attractive avec un système de cartes tarifaires en 3 niveaux.</p>
+                                <ul class="exo-card-steps" aria-label="Étapes de l'exercice">
+                                    <li>Section à 3 colonnes : Starter / Pro / Premium</li>
+                                    <li>Prix en grande taille avec couleur accent</li>
+                                    <li>Listes de fonctionnalités avec icônes ✓</li>
+                                    <li>Offre recommandée mise en avant avec fond coloré</li>
+                                </ul>
+                            </div>
+                            <div class="exo-card-footer">
+                                <a href="https://pythonman83.github.io/exercice-4-elementor/" target="_blank" class="btn-correction btn-gold" role="button" aria-label="Voir la correction complète de l'exercice 4 : Tarifs">
+                                    <i class="bi bi-file-earmark-check" aria-hidden="true"></i>
+                                    Voir la correction
+                                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- ═══════ CARTE 5 : À PROPOS ═══════ -->
+                    <div class="col-lg-6 col-md-6 reveal" id="ex5">
+                        <article class="exo-card" data-accent="fire" role="article" aria-labelledby="card5-title">
+                            <div class="exo-card-body">
+                                <div class="exo-number fire" aria-hidden="true">05</div>
+                                <div class="exo-card-difficulty">
+                                    Difficulté avancée :
+                                    <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                                </div>
+                                <h3 id="card5-title">
+                                    <i class="bi bi-people-fill exo-card-icon" style="color: var(--accent-fire)" aria-hidden="true"></i>
+                                    Page « À propos »
+                                </h3>
+                                <p class="exo-card-objective">Raconter votre histoire, présenter vos valeurs, votre équipe et votre vision avec une page narrative immersive.</p>
+                                <ul class="exo-card-steps" aria-label="Étapes de l'exercice">
+                                    <li>Hero grande image + titre « Notre Histoire »</li>
+                                    <li>Section narrative image + texte en 2 colonnes</li>
+                                    <li>3 à 4 Icon Box valeurs : Créativité, Transparence…</li>
+                                    <li>Section équipe avec Image Box par membre</li>
+                                    <li>Vidéo de présentation avec miniature</li>
+                                </ul>
+                            </div>
+                            <div class="exo-card-footer">
+                                <a href="https://pythonman83.github.io/exercice-5-elementor/" target="_blank" class="btn-correction btn-fire" role="button" aria-label="Voir la correction complète de l'exercice 5 : À propos">
+                                    <i class="bi bi-file-earmark-check" aria-hidden="true"></i>
+                                    Voir la correction
+                                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </article>
+                    </div>
+
+                </div><!-- /row -->
+            </div>
+        </section>
+    </main>
+
+    <!-- ═══════════════════════════════════════════════
+         FOOTER
+    ═══════════════════════════════════════════════ -->
+    <footer class="footer-section" role="contentinfo">
+        <div class="container">
+            <p class="footer-text text-white">
+                &copy; 2026 <strong>MODE 83</strong> — Draguignan, Var &middot; Formation Elementor & WordPress
+                <br>Conçu par <strong>Jean-Claude Lugo</strong>
+            </p>
+        </div>
+    </footer>
+
+    <!-- ═══════════════════════════════════════════════
+         BOUTON RETOUR HAUT DE PAGE — ASCENSEUR
+    ═══════════════════════════════════════════════ -->
+    <button
+        class="btn-elevator"
+        id="btnElevator"
+        type="button"
+        aria-label="Retour en haut de page — Effet ascenseur"
+        title="Retour en haut de page"
+    >
+        <i class="bi bi-chevron-double-up" aria-hidden="true"></i>
+    </button>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+
+    <script>
+    /* ═══════════════════════════════════════════════════════════
+       JAVASCRIPT INTERACTIF — MODE 83
+       Performances optimisées : requestAnimationFrame, throttle
+    ═══════════════════════════════════════════════════════════ */
+    (function() {
+        'use strict';
+
+        /* ─── AudioContext pour les sons ascenseur ─── */
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        /**
+         * Son de DÉPART de l'ascenseur — "Ding" grave et fort
+         * Très audible, ton grave montant
+         */
+        function playElevatorStart() {
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+
+                /* Oscillateur principal — son grave montant */
+                const osc1 = ctx.createOscillator();
+                const gain1 = ctx.createGain();
+                osc1.type = 'sine';
+                osc1.frequency.setValueAtTime(420, now);
+                osc1.frequency.exponentialRampToValueAtTime(680, now + 0.25);
+                gain1.gain.setValueAtTime(0.55, now);
+                gain1.gain.exponentialRampToValueAtTime(0.35, now + 0.15);
+                gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+                osc1.connect(gain1);
+                gain1.connect(ctx.destination);
+                osc1.start(now);
+                osc1.stop(now + 0.7);
+
+                /* Harmonique — brillance */
+                const osc2 = ctx.createOscillator();
+                const gain2 = ctx.createGain();
+                osc2.type = 'sine';
+                osc2.frequency.setValueAtTime(840, now);
+                osc2.frequency.exponentialRampToValueAtTime(1360, now + 0.25);
+                gain2.gain.setValueAtTime(0.22, now);
+                gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+                osc2.connect(gain2);
+                gain2.connect(ctx.destination);
+                osc2.start(now);
+                osc2.stop(now + 0.5);
+
+                /* Sub bass — impact */
+                const osc3 = ctx.createOscillator();
+                const gain3 = ctx.createGain();
+                osc3.type = 'sine';
+                osc3.frequency.setValueAtTime(140, now);
+                gain3.gain.setValueAtTime(0.3, now);
+                gain3.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                osc3.connect(gain3);
+                gain3.connect(ctx.destination);
+                osc3.start(now);
+                osc3.stop(now + 0.35);
+            } catch (e) { /* Silent fail */ }
+        }
+
+        /**
+         * Son d'ARRIVÉE — Double "Ding-Dong" mélodique aigu
+         * Seulement quand on est arrivé en haut
+         */
+        function playElevatorArrival() {
+            try {
+                const ctx = getAudioContext();
+                const now = ctx.currentTime;
+
+                /* Ding aigu */
+                const osc1 = ctx.createOscillator();
+                const gain1 = ctx.createGain();
+                osc1.type = 'sine';
+                osc1.frequency.setValueAtTime(1047, now);  /* Do5 */
+                gain1.gain.setValueAtTime(0.4, now);
+                gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+                osc1.connect(gain1);
+                gain1.connect(ctx.destination);
+                osc1.start(now);
+                osc1.stop(now + 0.6);
+
+                /* Dong — quinte au dessus, décalé */
+                const osc2 = ctx.createOscillator();
+                const gain2 = ctx.createGain();
+                osc2.type = 'sine';
+                osc2.frequency.setValueAtTime(1319, now + 0.18);  /* Mi5 */
+                gain2.gain.setValueAtTime(0, now);
+                gain2.gain.setValueAtTime(0.35, now + 0.18);
+                gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
+                osc2.connect(gain2);
+                gain2.connect(ctx.destination);
+                osc2.start(now);
+                osc2.stop(now + 0.85);
+
+                /* Brillance harmonique */
+                const osc3 = ctx.createOscillator();
+                const gain3 = ctx.createGain();
+                osc3.type = 'triangle';
+                osc3.frequency.setValueAtTime(2094, now);
+                gain3.gain.setValueAtTime(0.08, now);
+                gain3.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+                osc3.connect(gain3);
+                gain3.connect(ctx.destination);
+                osc3.start(now);
+                osc3.stop(now + 0.45);
+            } catch (e) { /* Silent fail */ }
+        }
+
+        /* ─── Éléments du DOM ─── */
+        const progressBar = document.querySelector('.progress-reading');
+        const navbar = document.querySelector('.navbar-luxury');
+        const btnElevator = document.getElementById('btnElevator');
+        const reveals = document.querySelectorAll('.reveal');
+
+        /* ─── Barre de progression de lecture ─── */
+        function updateProgress() {
+            const scrollH = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = scrollH > 0 ? (window.scrollY / scrollH) * 100 : 0;
+            progressBar.style.width = pct + '%';
+            progressBar.setAttribute('aria-valuenow', Math.round(pct));
+        }
+
+        /* ─── Navbar scrolled ─── */
+        function updateNavbar() {
+            navbar.classList.toggle('scrolled', window.scrollY > 60);
+        }
+
+        /* ─── Bouton ascenseur : affichage ─── */
+        function updateElevatorVisibility() {
+            btnElevator.classList.toggle('visible', window.scrollY > 400);
+        }
+
+        /* ─── Reveal on scroll ─── */
+        function updateReveals() {
+            const triggerY = window.innerHeight - 80;
+            reveals.forEach(function(el) {
+                if (el.getBoundingClientRect().top < triggerY) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+
+        /* ─── Scroll handler optimisé (rAF + throttle) ─── */
+        let scrollTicking = false;
+
+        function onScroll() {
+            if (!scrollTicking) {
+                requestAnimationFrame(function() {
+                    updateProgress();
+                    updateNavbar();
+                    updateElevatorVisibility();
+                    updateReveals();
+                    scrollTicking = false;
+                });
+                scrollTicking = true;
+            }
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+
+        /* ─── Init au chargement ─── */
+        updateReveals();
+        updateProgress();
+
+        /* ═══════════════════════════════════════════════
+           ASCENSEUR — Retour haut de page avec sons
+        ═══════════════════════════════════════════════ */
+        let isElevatorRiding = false;
+
+        btnElevator.addEventListener('click', function() {
+            if (isElevatorRiding) return;
+            isElevatorRiding = true;
+
+            /* 1. Son de départ — immédiat, très audible */
+            playElevatorStart();
+
+            /* 2. Animation visuelle du bouton */
+            btnElevator.classList.add('riding');
+
+            /* 3. Scroll rapide vers le haut (pas smooth pour effet ascenseur) */
+            /* Utilisation d'un scroll animé rapide via JS */
+            const startY = window.scrollY;
+            const duration = Math.min(800, Math.max(400, startY / 5));
+            const startTime = performance.now();
+
+            function animateScroll(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+
+                /* Easing cubique — accélère puis freine comme un ascenseur */
+                const eased = progress < 0.5
+                    ? 4 * progress * progress * progress
+                    : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+
+                window.scrollTo(0, startY * (1 - eased));
+
+                if (progress < 1) {
+                    requestAnimationFrame(animateScroll);
+                } else {
+                    /* ARRIVÉE EN HAUT — et SEULEMENT ici, jouer le son d'arrivée */
+                    window.scrollTo(0, 0);
+                    btnElevator.classList.remove('riding');
+
+                    /* Petit délai pour bien marquer l'arrivée */
+                    setTimeout(function() {
+                        playElevatorArrival();
+                        isElevatorRiding = false;
+                    }, 150);
+                }
+            }
+
+            requestAnimationFrame(animateScroll);
+        });
+
+        /* ═══════════════════════════════════════════════
+           SMOOTH SCROLL LIENS INTERNES
+        ═══════════════════════════════════════════════ */
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                var target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    /* Fermer nav mobile si ouverte */
+                    var navEl = document.getElementById('mainNav');
+                    if (navEl && navEl.classList.contains('show')) {
+                        var bsCollapse = bootstrap.Collapse.getInstance(navEl);
+                        if (bsCollapse) bsCollapse.hide();
+                    }
+                }
+            });
+        });
+
+    })();
+    </script>
+</body>
+</html>
